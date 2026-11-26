@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrimeNest Realty | Verified Property Listings</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon">PN</span>
+        <span class="brand-text">PrimeNest<strong>Realty</strong></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#listings" data-quick-status="For Sale">Buy</a>
+        <a href="#listings" data-quick-status="For Rent">Rent</a>
+        <a href="#listings" data-quick-status="Short Let">Short Let</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="savedToggleBtn" class="btn btn-outline" aria-label="View saved properties">
+          Saved (<span id="savedCount">0</span>)
+        </button>
+        <a href="#generalEnquiry" class="btn btn-primary">List Property</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Search Filter Bar -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-badge">Verified Titles &bull; Direct Inspections</span>
+        <h1>Find a space built for how you live and invest.</h1>
+        <p>Browse verified homes, duplexes, and commercial spaces across Abuja, Lagos, and Kogi.</p>
+      </div>
+
+      <form id="filterForm" class="search-panel" aria-label="Property search filters">
+        <div class="filter-group">
+          <label for="searchKeyword">Location or Keyword</label>
+          <input type="text" id="searchKeyword" placeholder="e.g. Maitama, Guzape, Lekki, Duplex..." />
+        </div>
+
+        <div class="filter-group">
+          <label for="filterStatus">Transaction</label>
+          <select id="filterStatus">
+            <option value="all">All Statuses</option>
+            <option value="For Sale">For Sale</option>
+            <option value="For Rent">For Rent</option>
+            <option value="Short Let">Short Let</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterType">Property Type</label>
+          <select id="filterType">
+            <option value="all">All Types</option>
+            <option value="Detached Duplex">Detached Duplex</option>
+            <option value="Terrace">Terrace</option>
+            <option value="Apartment">Apartment</option>
+            <option value="Commercial">Commercial</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterBeds">Bedrooms</label>
+          <select id="filterBeds">
+            <option value="0">Any Beds</option>
+            <option value="1">1+ Bed</option>
+            <option value="2">2+ Beds</option>
+            <option value="3">3+ Beds</option>
+            <option value="4">4+ Beds</option>
+            <option value="5">5+ Beds</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterMaxPrice">Max Budget (₦)</label>
+          <select id="filterMaxPrice">
+            <option value="0">No Limit</option>
+            <option value="5000000">Up to ₦5M</option>
+            <option value="25000000">Up to ₦25M</option>
+            <option value="120000000">Up to ₦120M</option>
+            <option value="300000000">Up to ₦300M</option>
+            <option value="600000000">Up to ₦600M</option>
+          </select>
+        </div>
+
+        <div class="filter-actions">
+          <button type="button" id="resetFiltersBtn" class="btn btn-ghost">Reset</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Listings Section -->
+  <main id="listings" class="container listings-section">
+    <div class="listings-toolbar">
+      <div>
+        <h2>Featured Properties</h2>
+        <p id="resultsMeta" class="muted-text">Showing all properties</p>
+      </div>
+
+      <div class="sort-control">
+        <label for="sortSelect">Sort by:</label>
+        <select id="sortSelect">
+          <option value="featured">Featured First</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="area-desc">Largest Area (sqm)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Property Grid -->
+    <div id="propertyGrid" class="property-grid"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state hidden">
+      <h3>No properties match your exact filters</h3>
+      <p>Try widening your budget range or clearing the keyword filter.</p>
+      <button type="button" id="emptyResetBtn" class="btn btn-primary">Show All Properties</button>
+    </div>
+  </main>
+
+  <!-- General Advisory / List With Us Banner -->
+  <section id="generalEnquiry" class="cta-banner">
+    <div class="container cta-inner">
+      <div>
+        <h2>Have a property to sell or lease?</h2>
+        <p>Partner with our advisory team for verified buyer matching and professional inspections.</p>
+      </div>
+      <button type="button" id="openGeneralEnquiryBtn" class="btn btn-accent">Request Valuation</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 PrimeNest Realty. All rights reserved.</p>
+      <p class="muted-text">Abuja &bull; Lagos &bull; Lokoja</p>
+    </div>
+  </footer>
+
+  <!-- Property Details & Enquiry Modal -->
+  <div id="propertyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close modal">&times;</button>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Saved Properties Drawer -->
+  <aside id="savedDrawer" class="drawer-backdrop hidden" aria-label="Saved properties drawer">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>Saved Properties</h3>
+        <button type="button" id="closeDrawerBtn" class="modal-close" aria-label="Close saved drawer">&times;</button>
+      </div>
+      <div id="savedList" class="saved-list"></div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
